@@ -1,0 +1,26 @@
+# python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# nix
+result
+result-*
+
+# marimo
+__marimo__/
+
+# claude code (local/personal settings)
+.claude/settings.local.json
+
+# data / artifacts
+data/
+figs/
+*.wav
+*.flac
+*.mp3
+*.onnx
+*.pt
+*.ckpt

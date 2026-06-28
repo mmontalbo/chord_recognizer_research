@@ -1,0 +1,42 @@
+[project]
+name = "conformer-sandbox"
+version = "0.1.0"
+description = "Sandbox for understanding/visualizing/modifying the Conformer encoder (arXiv:2005.08100), aimed at ACE chord recognition"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # core DL
+    "torch>=2.4",
+    "torchaudio>=2.4",
+    # scientific / MIR stack
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "librosa>=0.10",
+    "soundfile>=0.12",
+    "scikit-learn>=1.4",
+    "pandas>=2.2",
+    "mir_eval>=0.7",
+    # model ergonomics + viz
+    "einops>=0.8",
+    "torchinfo>=1.8",
+    "matplotlib>=3.8",
+    # interactive sandbox
+    "marimo>=0.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "torchview>=0.2",   # renders the model graph (needs the Nix `graphviz` binary)
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# Install `conformer_sandbox` (editable) into .venv so it imports cleanly from
+# tests and from marimo notebooks regardless of the working directory.
+[tool.hatch.build.targets.wheel]
+packages = ["conformer_sandbox"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
